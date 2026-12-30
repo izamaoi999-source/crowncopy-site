@@ -343,7 +343,7 @@ body.drawer-open .drawer-backdrop { opacity: 1; visibility: visible; }
 .toolbar { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 22px; }
 .toolbar .result-count { font-size: 13.5px; color: var(--mute); }
 .toolbar .result-count b { color: var(--ink); }
-.toolbar-right { display: flex; gap: 8px; align-items: center; }
+.toolbar-right { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; min-width: 0; }
 .sel, .inp {
   height: 42px; border: 1px solid var(--line2); border-radius: var(--pill); background: #fff;
   padding: 0 18px; font-size: 13.5px; outline: none; transition: border-color .15s;
@@ -423,7 +423,8 @@ body.drawer-open .drawer-backdrop { opacity: 1; visibility: visible; }
    게시판
    ============================================================ */
 .board-toolbar { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 18px; }
-.board-search { display: flex; gap: 8px; }
+.board-search { display: flex; gap: 8px; min-width: 0; flex: 1; }
+.board-search .inp { flex: 1; min-width: 0; width: auto; }
 .btable { width: 100%; border-collapse: collapse; font-size: 14px; }
 .btable thead th {
   padding: 12px 10px; border-bottom: 1px solid var(--ink);
@@ -539,4 +540,5 @@ body.drawer-open .drawer-backdrop { opacity: 1; visibility: visible; }
   .btable .t-num { display: none; }
   .btable .t-subject { font-size: 15px; font-weight: 600; }
   .ft-info { flex-direction: column; gap: 12px; }
+  .toolbar-right, .board-search { width: 100%; }
 }

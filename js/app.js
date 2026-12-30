@@ -418,7 +418,7 @@
             '<option value="title"' + (sort === 'title' ? ' selected' : '') + '>제목순</option>' +
           '</select>' +
           '<form class="board-search" id="listSearchForm">' +
-            '<input class="inp" type="text" name="q" value="' + esc(param('q')) + '" placeholder="도서명/저자 검색" style="width:200px">' +
+            '<input class="inp" type="text" name="q" value="' + esc(param('q')) + '" placeholder="도서명/저자 검색">' +
             '<button class="btn outline" type="submit">검색</button>' +
           '</form>' +
         '</div>' +
@@ -584,7 +584,7 @@
       '<div class="board-toolbar">' +
         '<form class="board-search" id="bSearchForm">' +
           '<select class="sel" name="f" aria-label="검색 대상"><option value="title">제목</option><option value="all">전체</option></select>' +
-          '<input class="inp" type="text" name="q" placeholder="검색어" style="width:220px">' +
+          '<input class="inp" type="text" name="q" placeholder="검색어">' +
           '<button class="btn outline" type="submit">검색</button>' +
         '</form>' +
         '<button class="btn brand" data-demo="글쓰기는 정적 데모에서 동작하지 않습니다. (로그인 필요)">✏️ 글쓰기</button>' +
