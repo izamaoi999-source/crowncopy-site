@@ -488,7 +488,7 @@
             (function () {
               var links = storeLinks(b);
               if (!links.length) {
-                return '<div style="font-size:13.5px;color:#868e96;line-height:1.6">판매처 준비 중입니다.<br>관리자(책별 서점 설정)에서 판매처를 추가해 주세요.</div>';
+                return '<div class="soldout-box">품절입니다</div>';
               }
               return '<div class="bl-row">' +
                 links.map(function (s) {

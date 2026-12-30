@@ -390,6 +390,14 @@ body.drawer-open .drawer-backdrop { opacity: 1; visibility: visible; }
 .buy-links { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
 .bl-label { font-size: 12.5px; color: var(--mute); margin-bottom: 14px; }
 .bl-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.soldout-box {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 20px; border: 1px solid var(--line2); border-radius: var(--pill);
+  background: #f8f9fa; color: var(--ink); font-size: 14.5px; font-weight: 600;
+}
+.soldout-box::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--mute);
+}
 .store-tile { width: 76px; text-align: center; }
 .st-ico {
   width: 56px; height: 56px; margin: 0 auto; border: 1px solid var(--line); border-radius: 14px;
