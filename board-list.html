@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>게시판 — 크라운출판사</title>
+<meta name="description" content="크라운출판사 공지사항·이벤트·시험정보·자료실 게시판.">
+<link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
+<link rel="stylesheet" href="css/modern.css">
+</head>
+<body data-page="board">
+<div id="site-header"></div>
+
+<div class="page-head">
+  <div class="container">
+    <nav class="breadcrumb" id="crumb" aria-label="현재 위치"></nav>
+    <h1 class="page-title" id="pageTitle">게시판</h1>
+  </div>
+</div>
+
+<div class="container layout">
+  <aside class="snb" aria-label="게시판 목록">
+    <div class="snb-title">게시판</div>
+    <div class="snb-list">
+      <a href="board-list.html?board=notice">공지사항</a>
+      <a href="board-list.html?board=event">진행중 이벤트</a>
+      <a href="board-list.html?board=event_end">종료 이벤트</a>
+      <a href="board-list.html?board=event_result">당첨자발표</a>
+      <a href="board-list.html?board=bodo">보도자료</a>
+      <div class="snb-sep"></div>
+      <a href="board-list.html?board=s31">최신시험공고</a>
+      <a href="board-list.html?board=s32">주요기업공채정보</a>
+      <a href="board-list.html?board=s33">연간수험일정</a>
+      <a href="board-list.html?board=s34">시사상식</a>
+      <div class="snb-sep"></div>
+      <a href="board-list.html?board=s41">공개문제</a>
+      <a href="board-list.html?board=s42">부록및CD자료</a>
+      <a href="board-list.html?board=s43">최신개정법령</a>
+      <a href="board-list.html?board=s44">도서정오표</a>
+      <div class="snb-sep"></div>
+      <a href="board-list.html?board=s61">1:1고객상담</a>
+      <a href="board-list.html?board=s63">독자출간제안</a>
+    </div>
+  </aside>
+  <div class="content-card" id="boardRoot"></div>
+</div>
+
+<div id="site-footer"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

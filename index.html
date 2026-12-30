@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>크라운출판사 — 리디자인 데모</title>
+<meta name="description" content="크라운출판사 현대적 리디자인 데모. 운전·자격증·수험서 도서를 사진 그리드 형태로 탐색합니다.">
+<link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
+<link rel="stylesheet" href="css/modern.css">
+</head>
+<body data-page="home">
+<div id="site-header"></div>
+
+<main>
+  <!-- 풀블리드 히어로 + 중앙 검색 -->
+  <section id="hero"></section>
+
+  <div class="container">
+    <!-- 카테고리 -->
+    <div id="cats" class="cats" aria-label="카테고리"></div>
+
+    <!-- 신간 -->
+    <section class="sec-un">
+      <div class="sec-head-un">
+        <h2>신간 도서 <small>최신 등록</small></h2>
+        <a class="sec-more" href="shop-list.html?sort=latest">전체 보기 →</a>
+      </div>
+      <div class="mgrid" id="news-grid"></div>
+    </section>
+
+    <!-- 베스트 -->
+    <section class="sec-un">
+      <div class="sec-head-un">
+        <h2>베스트 <small>많이 찾은 도서</small></h2>
+        <a class="sec-more" href="shop-list.html">전체 보기 →</a>
+      </div>
+      <div class="mgrid" id="best-grid"></div>
+    </section>
+
+    <!-- 공지 + 바로 가기 -->
+    <div class="panel-un">
+      <div>
+        <h3>공지사항 <a href="board-list.html?board=notice">전체 보기 →</a></h3>
+        <ul class="notice-list" id="notice-list"></ul>
+      </div>
+      <div>
+        <h3>바로 가기</h3>
+        <div class="quick-un">
+          <a href="board-list.html?board=s61">1:1 고객상담 <span class="q-arrow">→</span></a>
+          <a href="faq.html">자주 하는 질문 <span class="q-arrow">→</span></a>
+          <a href="board-list.html?board=s41">자료실 <span class="q-arrow">→</span></a>
+          <a href="board-list.html?board=s31">최신 시험공고 <span class="q-arrow">→</span></a>
+          <a href="company.html">회사소개 <span class="q-arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 중간 배너 -->
+    <div id="middles" class="midgrid"></div>
+
+    <!-- 추천도서 -->
+    <section class="sec-un">
+      <div class="sec-head-un">
+        <h2>추천도서 <small>크라운이 고른 책</small></h2>
+        <a class="sec-more" href="shop-list.html">전체 보기 →</a>
+      </div>
+      <div class="car-row carousel">
+        <button class="car-btn prev" aria-label="이전">‹</button>
+        <div class="car-track" id="recom-track"></div>
+        <button class="car-btn next" aria-label="다음">›</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
