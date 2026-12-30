@@ -485,13 +485,19 @@
           '</div>' +
           '<div class="buy-links">' +
             '<div class="bl-label">온라인 서점에서 구매</div>' +
-            '<div class="bl-row">' +
-              storeLinks(b).map(function (s) {
-                return '<a class="store-tile" href="' + esc(s.url) + '" target="_blank" rel="noopener" title="' + esc(s.name) + '에서 검색">' +
-                  '<span class="st-ico">' + (s.icon ? '<img src="' + esc(s.icon) + '" alt="' + esc(s.name) + ' 로고" loading="lazy">' : '') + '</span>' +
-                  '<span class="st-name">' + esc(s.name) + '</span></a>';
-              }).join('') +
-            '</div>' +
+            (function () {
+              var links = storeLinks(b);
+              if (!links.length) {
+                return '<div style="font-size:13.5px;color:#868e96;line-height:1.6">판매처 준비 중입니다.<br>관리자(책별 서점 설정)에서 판매처를 추가해 주세요.</div>';
+              }
+              return '<div class="bl-row">' +
+                links.map(function (s) {
+                  return '<a class="store-tile" href="' + esc(s.url) + '" target="_blank" rel="noopener" title="' + esc(s.name) + '에서 검색">' +
+                    '<span class="st-ico">' + (s.icon ? '<img src="' + esc(s.icon) + '" alt="' + esc(s.name) + ' 로고" loading="lazy">' : '') + '</span>' +
+                    '<span class="st-name">' + esc(s.name) + '</span></a>';
+                }).join('') +
+              '</div>';
+            })() +
           '</div>' +
           '<div style="margin-top:14px;font-size:13px"><a href="' + orig + '" target="_blank" rel="noopener" style="color:#868e96;text-decoration:underline">원본 사이트 상품 페이지 열기 ↗</a></div>' +
         '</div>' +
