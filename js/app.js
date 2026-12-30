@@ -28,9 +28,9 @@
   function param(name) { return new URLSearchParams(location.search).get(name) || ''; }
   /* 온라인 서점 구매 링크 (기본값 + 관리자 설정). 패턴의 {q} 자리에 도서 제목 검색어가 들어감 */
   var DEFAULT_STORES = [
-    { name: '교보문고', icon: 'img/store-kyobo.png', pattern: 'https://search.kyobobook.co.kr/search?keyword={q}' },
-    { name: '예스24', icon: 'img/store-yes24.ico', pattern: 'https://www.yes24.com/product/search?keyword={q}' },
-    { name: '알라딘', icon: 'img/store-aladin.ico', pattern: 'https://www.aladin.co.kr/search/wsearchresult.aspx?SearchWord={q}' },
+    { name: '교보문고', icon: 'img/store-kyobo.png?v=2', pattern: 'https://search.kyobobook.co.kr/search?keyword={q}' },
+    { name: '예스24', icon: 'img/store-yes24.ico?v=2', pattern: 'https://www.yes24.com/product/search?keyword={q}' },
+    { name: '알라딘', icon: 'img/store-aladin.ico?v=2', pattern: 'https://www.aladin.co.kr/search/wsearchresult.aspx?SearchWord={q}' },
   ];
   function storeLinks(b) {
     var q = encodeURIComponent(b.title || '');

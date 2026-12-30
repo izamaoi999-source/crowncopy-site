@@ -23,9 +23,9 @@
   var DEF_MIDS = (D.middles || []).map(function (m) { return m.img; });
   var DEF_CUST = ['assets/images/customer_images2.png', 'assets/images/qna_banner.png', 'assets/images/b_one_banner.png'];
   var DEF_STORES = [
-    { name: '교보문고', icon: 'img/store-kyobo.png', pattern: 'https://search.kyobobook.co.kr/search?keyword={q}' },
-    { name: '예스24', icon: 'img/store-yes24.ico', pattern: 'https://www.yes24.com/product/search?keyword={q}' },
-    { name: '알라딘', icon: 'img/store-aladin.ico', pattern: 'https://www.aladin.co.kr/search/wsearchresult.aspx?SearchWord={q}' },
+    { name: '교보문고', icon: 'img/store-kyobo.png?v=2', pattern: 'https://search.kyobobook.co.kr/search?keyword={q}' },
+    { name: '예스24', icon: 'img/store-yes24.ico?v=2', pattern: 'https://www.yes24.com/product/search?keyword={q}' },
+    { name: '알라딘', icon: 'img/store-aladin.ico?v=2', pattern: 'https://www.aladin.co.kr/search/wsearchresult.aspx?SearchWord={q}' },
   ];
 
   /* ---------- 상태 ---------- */
