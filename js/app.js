@@ -7,6 +7,14 @@
   'use strict';
 
   var D = window.MODATA || {};
+
+  /* 관리자 설정 (js/site-config.js의 window.CROWN_CONFIG + 이 브라우저 미리보기(localStorage)) */
+  var CFG = (function () {
+    var out = {};
+    try { out = JSON.parse(window.CROWN_CONFIG ? JSON.stringify(window.CROWN_CONFIG) : '{}') || {}; } catch (e) {}
+    try { Object.assign(out, JSON.parse(localStorage.getItem('crownCfg') || '{}')); } catch (e) {}
+    return out;
+  })();
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
 
@@ -18,6 +26,21 @@
   function won(n) { return Number(n || 0).toLocaleString('ko-KR'); }
   function disc(b) { return (b.price && b.sale) ? Math.round((1 - b.sale / b.price) * 100) : 0; }
   function param(name) { return new URLSearchParams(location.search).get(name) || ''; }
+  /* 온라인 서점 구매 링크 (기본값 + 관리자 설정). 패턴의 {q} 자리에 도서 제목 검색어가 들어감 */
+  var DEFAULT_STORES = [
+    { name: '교보문고', icon: 'img/store-kyobo.png', pattern: 'https://search.kyobobook.co.kr/search?keyword={q}' },
+    { name: '예스24', icon: 'img/store-yes24.ico', pattern: 'https://www.yes24.com/product/search?keyword={q}' },
+    { name: '알라딘', icon: 'img/store-aladin.ico', pattern: 'https://www.aladin.co.kr/search/wsearchresult.aspx?SearchWord={q}' },
+  ];
+  function storeLinks(b) {
+    var q = encodeURIComponent(b.title || '');
+    var stores = (CFG.stores && CFG.stores.length ? CFG.stores : DEFAULT_STORES);
+    return stores.map(function (s) {
+      return { name: s.name || '서점', icon: s.icon || '', url: String(s.pattern || '').replace('{q}', q) };
+    }).filter(function (s) { return s.url; });
+  }
+  /* 표지: 관리자 교체본 → 원본 썸네일 */
+  function cover(b) { return (CFG.covers && CFG.covers[b.id]) || b.thumb || ''; }
   function catName(id) {
     var c = (D.categories || []).find(function (x) { return x.id === id; });
     return c ? c.name : '';
@@ -72,7 +95,6 @@
         '<nav class="un-nav" aria-label="주요 메뉴"><ul class="nav-list">' + navItems + '</ul></nav>' +
         '<div class="un-right">' +
           '<a class="un-login" href="login.html">로그인</a>' +
-          '<a class="un-signup" href="register.html">회원가입</a>' +
           '<button class="hamburger" aria-label="메뉴 열기" data-drawer-open><span></span></button>' +
         '</div>' +
       '</div></div>' +
@@ -83,7 +105,7 @@
       '</div><div class="drawer-body">' +
         '<form class="searchbox" data-searchform><input type="text" name="q" placeholder="도서명 검색" aria-label="도서 검색"><button type="submit" aria-label="검색">🔍</button></form>' +
         '<div class="drawer-memu">' + drawerNav + '</div>' +
-        '<div class="drawer-links"><a href="login.html">로그인</a><a class="primary" href="register.html">회원가입</a></div>' +
+        '<div class="drawer-links"><a href="login.html">로그인</a></div>' +
       '</div></aside>';
 
     /* 드로어 동작 */
@@ -136,6 +158,7 @@
           '<a href="faq.html">자주하는질문</a>' +
           '<a href="company.html#sec-s16">찾아오시는길</a>' +
           '<a href="https://www.crownbook.co.kr/content.php?type=popup&co_id=site_map">사이트맵</a>' +
+          '<a href="admin.html" style="color:#bbb">관리자</a>' +
         '</div>' +
         '<div class="ft-info">' +
           '<div>' + info.filter(function (l) { return l !== copyLine; }).map(function (l) { return esc(l); }).join('<br>') + '</div>' +
@@ -153,7 +176,7 @@
     var host = $('#hero');
     if (!host) return;
     var bs = D.banners || [];
-    var bg = bs.length ? bs[0].img : '';
+    var bg = CFG.hero || (bs.length ? bs[0].img : '');
     var chips = (D.categories || []).slice(0, 5).map(function (c) {
       return '<a href="shop-list.html?cat=' + c.id + '">' + esc(c.name) + '</a>';
     }).join('');
@@ -206,9 +229,10 @@
     else if (badges.indexOf('new') >= 0) ribbon = '<span class="ribbon new">신간</span>';
     else if (badges.indexOf('best') >= 0) ribbon = '<span class="ribbon best">베스트</span>';
     var d = disc(b);
+    var img = cover(b);
     return '<article class="tile">' +
       '<a class="tile-img" href="shop-item.html?id=' + encodeURIComponent(b.id) + '">' + ribbon +
-        (b.thumb ? '<img loading="lazy" src="' + esc(b.thumb) + '" alt="' + esc(b.title) + '">' : '<div class="noimg">표지 준비중</div>') +
+        (img ? '<img loading="lazy" src="' + esc(img) + '" alt="' + esc(b.title) + '">' : '<div class="noimg">표지 준비중</div>') +
         '<span class="tile-over"><span class="t-title">' + esc(b.title) + '</span>' +
         (b.author ? '<span class="t-author">' + esc(b.author) + '</span>' : '') + '</span>' +
       '</a>' +
@@ -255,10 +279,17 @@
       }).join('') || '<li><a><span class="n-title">공지가 없습니다.</span></a></li>';
     }
 
-    /* 중간 배너 */
+    /* 중간 배너 (관리자 슬롯 교체 지원) */
     var mHost = $('#middles');
     if (mHost) {
-      mHost.innerHTML = (D.middles || []).map(function (m) {
+      var mdefs = D.middles || [];
+      var cm = CFG.middles || [];
+      var ms = [];
+      for (var mi = 0; mi < Math.max(mdefs.length, cm.length); mi++) {
+        var mimg = cm[mi] || (mdefs[mi] && mdefs[mi].img);
+        if (mimg) ms.push({ img: mimg, link: mdefs[mi] ? mdefs[mi].link : '#' });
+      }
+      mHost.innerHTML = ms.map(function (m) {
         return '<a href="' + esc(m.link) + '"><img loading="lazy" src="' + esc(m.img) + '" alt="안내 배너"></a>';
       }).join('');
     }
@@ -274,13 +305,18 @@
       }).join('');
     }
 
-    /* 고객 배너 행 */
+    /* 고객 배너 행 (관리자 슬롯 교체 지원) */
     var cHost = $('#cust-row');
     if (cHost) {
-      cHost.innerHTML =
-        '<a href="board-list.html?board=notice"><img loading="lazy" src="assets/images/customer_images2.png" alt="고객센터 안내"></a>' +
-        '<a href="faq.html"><img loading="lazy" src="assets/images/qna_banner.png" alt="Q와 A"></a>' +
-        '<a href="board-list.html?board=s61"><img loading="lazy" src="assets/images/b_one_banner.png" alt="1:1 고객상담"></a>';
+      var cdefs = [
+        { img: 'assets/images/customer_images2.png', link: 'board-list.html?board=notice', alt: '고객센터 안내' },
+        { img: 'assets/images/qna_banner.png', link: 'faq.html', alt: 'Q와 A' },
+        { img: 'assets/images/b_one_banner.png', link: 'board-list.html?board=s61', alt: '1:1 고객상담' },
+      ];
+      cHost.innerHTML = cdefs.map(function (c, i) {
+        var img = (CFG.cust && CFG.cust[i]) || c.img;
+        return '<a href="' + esc(c.link) + '"><img loading="lazy" src="' + esc(img) + '" alt="' + esc(c.alt) + '"></a>';
+      }).join('');
     }
 
     /* SNS */
@@ -418,13 +454,14 @@
 
     var d = disc(b);
     var cat0 = (b.cats && b.cats.length ? b.cats[0] : b.cat) || '';
+    var coverImg = cover(b);
     var orig = 'https://crownbook.co.kr/shop/item.php?it_id=' + encodeURIComponent(b.id);
     var related = (D.books || []).filter(function (x) { return x.id !== b.id && cat0 && (x.cats || []).indexOf(cat0) >= 0; }).slice(0, 12);
 
     root.innerHTML =
       '<div class="item-wrap">' +
         '<div class="item-cover"><div class="frame">' +
-          (b.thumb ? '<img src="' + esc(b.thumb) + '" alt="' + esc(b.title) + '">' : '<div class="noimg" style="aspect-ratio:130/170;display:grid;place-items:center;color:#868e96">표지 준비중</div>') +
+          (coverImg ? '<img src="' + esc(coverImg) + '" alt="' + esc(b.title) + '">' : '<div class="noimg" style="aspect-ratio:130/170;display:grid;place-items:center;color:#868e96">표지 준비중</div>') +
         '</div></div>' +
         '<div class="item-info">' +
           (cat0 ? '<span class="cat-chip-sm">' + esc(catName(cat0)) + '</span>' : '') +
@@ -440,15 +477,15 @@
             '<div class="pp-row"><span class="sale">' + won(b.sale) + '원</span>' +
               (b.mileage ? '<span class="mileage">마일리지 ' + won(b.mileage) + '점 적립</span>' : '') + '</div>' +
           '</div>' +
-          '<div class="qty-row"><span style="font-size:13.5px;color:#454c54">수량</span>' +
-            '<div class="stepper"><button type="button" data-qty="-" aria-label="수량 해제">−</button>' +
-            '<input type="text" id="qtyInput" value="1" inputmode="numeric" aria-label="수량">' +
-            '<button type="button" data-qty="+" aria-label="수량 증가">+</button></div>' +
-          '</div>' +
-          '<div class="total-row"><span>총 상품 금액</span><b id="totalPrice">' + won(b.sale) + '원</b></div>' +
-          '<div class="item-btns">' +
-            '<button class="btn outline lg" data-demo="장바구니는 정적 데모에서 동작하지 않습니다.">장바구니</button>' +
-            '<button class="btn brand lg" data-demo=" 바로구매는 정적 데모에서 동작하지 않습니다.">바로구매</button>' +
+          '<div class="buy-links">' +
+            '<div class="bl-label">온라인 서점에서 구매</div>' +
+            '<div class="bl-row">' +
+              storeLinks(b).map(function (s) {
+                return '<a class="store-tile" href="' + esc(s.url) + '" target="_blank" rel="noopener" title="' + esc(s.name) + '에서 검색">' +
+                  '<span class="st-ico">' + (s.icon ? '<img src="' + esc(s.icon) + '" alt="' + esc(s.name) + ' 로고" loading="lazy">' : '') + '</span>' +
+                  '<span class="st-name">' + esc(s.name) + '</span></a>';
+              }).join('') +
+            '</div>' +
           '</div>' +
           '<div style="margin-top:14px;font-size:13px"><a href="' + orig + '" target="_blank" rel="noopener" style="color:#868e96;text-decoration:underline">원본 사이트 상품 페이지 열기 ↗</a></div>' +
         '</div>' +
@@ -485,21 +522,6 @@
         '<div class="carousel"><button class="car-btn prev" aria-label="이전">‹</button>' +
         '<div class="car-track">' + cardsHtml(related) + '</div>' +
         '<button class="car-btn next" aria-label="다음">›</button></div></section>' : '');
-
-    /* 수량 스테퍼 */
-    var qty = $('#qtyInput');
-    function updTotal() {
-      var n = Math.max(1, parseInt(qty.value, 10) || 1);
-      qty.value = n;
-      $('#totalPrice').textContent = won(b.sale * n) + '원';
-    }
-    $$('[data-qty]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        qty.value = Math.max(1, (parseInt(qty.value, 10) || 1) + (btn.getAttribute('data-qty') === '+' ? 1 : -1));
-        updTotal();
-      });
-    });
-    qty.addEventListener('input', updTotal);
 
     /* 탭 */
     $$('.tab-bar button', root).forEach(function (btn) {
@@ -671,10 +693,7 @@
     $$('form[data-auth]').forEach(function (f) {
       f.addEventListener('submit', function (e) {
         e.preventDefault();
-        var kind = f.getAttribute('data-auth');
-        toast(kind === 'login'
-          ? '정적 데모 사이트입니다. 로그인은 원본 사이트(crownbook.co.kr)에서 처리됩니다.'
-          : '정적 데모 사이트입니다. 회원가입은 원본 사이트에서 처리됩니다.');
+        toast('정적 데모 사이트입니다. 로그인은 원본 사이트(crownbook.co.kr)에서 처리됩니다.');
       });
     });
   }
@@ -696,7 +715,7 @@
     else if (page === 'board') renderBoard();
     else if (page === 'company') renderCompany();
     else if (page === 'faq') renderFaq();
-    else if (page === 'login' || page === 'register') bindAuthForms();
+    else if (page === 'login') bindAuthForms();
 
     initCarousels();
   });

@@ -89,11 +89,6 @@ p { margin: 0 0 1em; }
 .un-right { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
 .un-login { font-size: 13.5px; font-weight: 500; color: var(--sub); }
 .un-login:hover { color: var(--ink); }
-.un-signup {
-  background: var(--ink); color: #fff; border-radius: var(--pill);
-  padding: 9px 18px; font-size: 13.5px; font-weight: 600; transition: background .15s;
-}
-.un-signup:hover { background: #000; }
 
 /* 모바일 햄버거/드로어 */
 .hamburger {
@@ -153,7 +148,6 @@ body.drawer-open .drawer-backdrop { opacity: 1; visibility: visible; }
   flex: 1; text-align: center; padding: 11px 0; border: 1px solid var(--line2);
   border-radius: var(--pill); font-size: 13.5px; color: var(--sub);
 }
-.drawer-links a.primary { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 700; }
 
 /* ============================================================
    히어로 (풀블리드 사진 + 중앙 검색 필)
@@ -393,14 +387,19 @@ body.drawer-open .drawer-backdrop { opacity: 1; visibility: visible; }
 .price-panel .sale { font-size: 32px; font-weight: 800; color: var(--ink); letter-spacing: -1px; }
 .price-panel .disc { font-size: 17px; font-weight: 800; color: var(--red); }
 .price-panel .mileage { font-size: 12.5px; color: var(--mute); }
-.qty-row { margin-top: 22px; display: flex; align-items: center; gap: 12px; }
-.stepper { display: inline-flex; border: 1px solid var(--line2); border-radius: var(--radius); overflow: hidden; background: #fff; }
-.stepper button { width: 38px; height: 42px; border: 0; background: #fff; cursor: pointer; font-size: 17px; color: var(--sub); }
-.stepper button:hover { background: var(--bg2); }
-.stepper input { width: 52px; height: 42px; border: 0; border-left: 1px solid var(--line); border-right: 1px solid var(--line); text-align: center; font-size: 14.5px; outline: none; }
-.total-row { margin-top: 16px; font-size: 14px; color: var(--sub); display: flex; justify-content: space-between; align-items: baseline; max-width: 340px; }
-.total-row b { font-size: 21px; color: var(--ink); font-weight: 800; }
-.item-btns { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 420px; }
+.buy-links { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+.bl-label { font-size: 12.5px; color: var(--mute); margin-bottom: 14px; }
+.bl-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.store-tile { width: 76px; text-align: center; }
+.st-ico {
+  width: 56px; height: 56px; margin: 0 auto; border: 1px solid var(--line); border-radius: 14px;
+  background: #fff; display: grid; place-items: center;
+  transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+.store-tile:hover .st-ico { border-color: var(--ink); box-shadow: var(--shadow-sm); transform: translateY(-2px); }
+.st-ico img { width: 28px; height: 28px; object-fit: contain; }
+.st-name { display: block; font-size: 12px; color: var(--mute); margin-top: 8px; }
+.store-tile:hover .st-name { color: var(--ink); }
 
 .tabs { margin-top: 64px; }
 .tab-bar { display: flex; border-bottom: 1px solid var(--line2); gap: 6px; flex-wrap: wrap; }
@@ -539,6 +538,5 @@ body.drawer-open .drawer-backdrop { opacity: 1; visibility: visible; }
   .btable tbody td { display: block; border: 0; padding: 2px 0; text-align: left; }
   .btable .t-num { display: none; }
   .btable .t-subject { font-size: 15px; font-weight: 600; }
-  .item-btns { grid-template-columns: 1fr; }
   .ft-info { flex-direction: column; gap: 12px; }
 }

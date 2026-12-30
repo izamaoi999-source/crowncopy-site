@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>사이트 관리 — 크라운출판사</title>
+<link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<header class="adm-head">
+  <div class="adm-head-in">
+    <div>
+      <strong>사이트 관리</strong>
+      <span class="adm-sub">서점 링크 · 표지(갤러리) · 슬롯 이미지</span>
+    </div>
+    <div class="adm-head-btns">
+      <a class="abtn ghost" href="index.html" target="_blank" rel="noopener">사이트 보기 ↗</a>
+      <button class="abtn ghost" id="btnReset" type="button">되돌리기</button>
+      <button class="abtn ghost" id="btnPreview" type="button">미리보기 저장</button>
+      <button class="abtn dark" id="btnExport" type="button">site-config.js 내보내기</button>
+    </div>
+  </div>
+</header>
+
+<div class="adm-note container" id="admNote"></div>
+
+<nav class="adm-tabs container">
+  <button class="atab on" data-tab="stores" type="button">서점 링크</button>
+  <button class="atab" data-tab="covers" type="button">표지 갤러리</button>
+  <button class="atab" data-tab="slots" type="button">슬롯 이미지</button>
+</nav>
+
+<main class="container">
+
+  <!-- 서점 링크 -->
+  <section class="apsec on" id="tab-stores">
+    <p class="apsec-desc">상품 상세 페이지의 구매 링크입니다. 링크 패턴에서 <code>{q}</code> 자리에 도서 제목(검색어)이 들어갑니다. 아이콘은 이미지 파일 또는 URL을 넣습니다.</p>
+    <div id="storeRows"></div>
+    <button class="abtn ghost" id="btnAddStore" type="button">＋ 서점 추가</button>
+  </section>
+
+  <!-- 표지 갤러리 -->
+  <section class="apsec" id="tab-covers">
+    <p class="apsec-desc">도서별 표지(갤러리) 이미지를 교체합니다. 비워 두면 원본 미러 이미지를 사용합니다.</p>
+    <input class="ainp big" id="coverSearch" type="text" placeholder="도서명 검색…">
+    <div class="acount" id="coverCount"></div>
+    <div id="coverRows" class="cover-grid"></div>
+    <div class="more-wrap"><button class="abtn ghost" id="btnMoreCovers" type="button">더 보기</button></div>
+  </section>
+
+  <!-- 슬롯 이미지 -->
+  <section class="apsec" id="tab-slots">
+    <p class="apsec-desc">메인 히어로 배경과 배너 슬롯 이미지를 교체합니다. 비워 두면 원본 배너를 사용합니다.</p>
+
+    <h3 class="agh">히어로 배경</h3>
+    <div class="slot-row" id="heroSlot"></div>
+
+    <h3 class="agh">중간 배너 (메인)</h3>
+    <div id="midSlots"></div>
+
+    <h3 class="agh">고객 배너 (메인)</h3>
+    <div id="custSlots"></div>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/site-config.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

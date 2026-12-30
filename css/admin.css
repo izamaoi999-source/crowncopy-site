@@ -1,0 +1,132 @@
+/* admin.css — 사이트 관리 페이지 (모노크롬, 사이트 디자인과 동일 톤) */
+:root {
+  --ink: #111; --sub: #555; --mute: #767676; --faint: #999;
+  --line: #e8e8e8; --line2: #dcdcdc; --bg2: #fafafa; --red: #ec4831;
+  --pill: 999px; --radius: 8px;
+  --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: var(--font); font-size: 14.5px; color: var(--ink);
+  background: var(--bg2); word-break: keep-all;
+}
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+code { background: #eee; border-radius: 4px; padding: 1px 6px; font-size: 12.5px; }
+.container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+/* 헤더 */
+.adm-head { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+.adm-head-in { max-width: 1080px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.adm-head strong { font-size: 17px; }
+.adm-sub { color: var(--mute); font-size: 12.5px; margin-left: 10px; }
+.adm-head-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* 버튼/입력 */
+.abtn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 38px; padding: 0 16px; border-radius: var(--pill); border: 1px solid transparent;
+  font-size: 13.5px; font-weight: 600; cursor: pointer; transition: all .15s;
+}
+.abtn.dark { background: var(--ink); color: #fff; }
+.abtn.dark:hover { background: #000; }
+.abtn.ghost { background: #fff; border-color: var(--line2); color: var(--sub); }
+.abtn.ghost:hover { border-color: var(--ink); color: var(--ink); }
+.abtn.mini { height: 30px; padding: 0 12px; font-size: 12.5px; }
+.abtn.danger { color: var(--red); border-color: #f3c8c0; }
+.abtn.danger:hover { border-color: var(--red); }
+
+.ainp {
+  height: 38px; border: 1px solid var(--line2); border-radius: var(--radius);
+  padding: 0 12px; font-size: 13.5px; background: #fff; outline: none; min-width: 0;
+}
+.ainp:focus { border-color: var(--ink); }
+.ainp.big { width: 100%; max-width: 360px; height: 42px; border-radius: var(--pill); padding: 0 18px; }
+
+.adm-note { margin-top: 16px; }
+.adm-note .note {
+  background: #fff8e6; border: 1px solid #f0e0b0; color: #7a6420;
+  border-radius: var(--radius); padding: 10px 14px; font-size: 12.5px; line-height: 1.6;
+}
+
+/* 탭 */
+.adm-tabs { display: flex; gap: 6px; margin-top: 20px; border-bottom: 1px solid var(--line2); }
+.atab {
+  border: 0; background: none; padding: 11px 16px; font-size: 14.5px; font-weight: 500;
+  color: var(--mute); cursor: pointer; position: relative;
+}
+.atab:hover { color: var(--ink); }
+.atab.on { color: var(--ink); font-weight: 700; }
+.atab.on::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: -1px; height: 2px; background: var(--ink); }
+
+.apsec { display: none; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 24px; margin: 20px 0 60px; }
+.apsec.on { display: block; }
+.apsec-desc { color: var(--mute); font-size: 13px; margin: 0 0 18px; }
+.agh { font-size: 15px; margin: 26px 0 10px; }
+.agh:first-of-type { margin-top: 4px; }
+
+/* 서점 행 */
+.srow {
+  display: grid; grid-template-columns: 56px 1fr 2fr auto; gap: 10px; align-items: center;
+  padding: 10px 0; border-bottom: 1px solid var(--line);
+}
+.srow .sicon-prev {
+  width: 48px; height: 48px; border: 1px solid var(--line); border-radius: 12px; background: #fff;
+  display: grid; place-items: center; overflow: hidden;
+}
+.srow .sicon-prev img { width: 26px; height: 26px; object-fit: contain; }
+.srow input { width: 100%; }
+.srow .sfile { font-size: 12px; color: var(--mute); }
+
+/* 표지 그리드 */
+.acount { color: var(--faint); font-size: 12.5px; margin: 12px 0; }
+.cover-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.crow {
+  border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: #fff;
+  display: flex; gap: 12px; align-items: flex-start;
+}
+.crow .cprev {
+  width: 60px; flex-shrink: 0; aspect-ratio: 3/4; border-radius: 6px; overflow: hidden;
+  background: #f2f2f2; display: grid; place-items: center;
+}
+.crow .cprev img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.crow .cbody { flex: 1; min-width: 0; }
+.crow .ctitle { font-size: 13px; font-weight: 600; line-height: 1.45; max-height: 3.8em; overflow: hidden; }
+.crow .cacts { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.crow .cacts input[type="file"] { font-size: 11.5px; width: 100%; }
+.crow .cacts .ainp { width: 100%; height: 32px; font-size: 12.5px; }
+.crow .reset-mark { font-size: 11.5px; color: var(--red); }
+
+/* 슬롯 행 */
+.slot-row { display: flex; flex-direction: column; gap: 8px; }
+.mrow, .cslot-row {
+  display: grid; grid-template-columns: 140px 1fr; gap: 12px; align-items: center;
+  padding: 10px 0; border-bottom: 1px solid var(--line);
+}
+.mrow .sprev, .cslot-row .sprev {
+  height: 72px; border: 1px solid var(--line); border-radius: 8px; background: #f2f2f2;
+  overflow: hidden; display: grid; place-items: center; font-size: 11.5px; color: var(--faint);
+}
+.mrow .sprev img, .cslot-row .sprev img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.slot-ctrl { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.slot-ctrl .ainp { width: 100%; height: 34px; font-size: 12.5px; }
+.slot-ctrl input[type="file"] { font-size: 12px; }
+.slot-tag { font-size: 12px; color: var(--faint); }
+
+.more-wrap { text-align: center; margin-top: 18px; }
+
+/* 토스트 */
+#toast {
+  position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%) translateY(20px);
+  background: rgba(17,17,17,.95); color: #fff; font-size: 13.5px; padding: 11px 20px;
+  border-radius: var(--pill); opacity: 0; visibility: hidden; transition: all .22s; z-index: 200;
+}
+#toast.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 720px) {
+  .srow { grid-template-columns: 48px 1fr; }
+  .srow .srow-pattern { grid-column: 1 / -1; }
+  .mrow, .cslot-row { grid-template-columns: 1fr; }
+  .mrow .sprev, .cslot-row .sprev { height: 120px; }
+}
