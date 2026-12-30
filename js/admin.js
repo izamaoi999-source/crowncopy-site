@@ -41,6 +41,7 @@
       covers: Object.assign({}, base.covers || {}),
       middles: (base.middles || []).slice(),
       cust: (base.cust || []).slice(),
+      bookStores: JSON.parse(JSON.stringify(base.bookStores || {})),
       stores: base.stores ? JSON.parse(JSON.stringify(base.stores)) : JSON.parse(JSON.stringify(DEF_STORES)),
     };
   }
@@ -61,6 +62,14 @@
     if (mArr.some(Boolean)) cfg.middles = mArr;
     var cArr = state.cust.map(function (v) { return v || ''; });
     if (cArr.some(Boolean)) cfg.cust = cArr;
+    var bKeys = Object.keys(state.bookStores).filter(function (k) {
+      var e = state.bookStores[k];
+      return (e.off && e.off.length) || (e.urls && Object.keys(e.urls).length);
+    });
+    if (bKeys.length) {
+      cfg.bookStores = {};
+      bKeys.forEach(function (k) { cfg.bookStores[k] = state.bookStores[k]; });
+    }
     cfg.stores = state.stores.filter(function (s) { return s.pattern; });
     return cfg;
   }
@@ -155,14 +164,15 @@
      ============================================================ */
   var coverQ = '';
   var coverShown = 30;
-  function filteredBooks() {
+  function filterBy(q) {
     var books = D.books || [];
-    if (!coverQ) return books;
-    var q = coverQ.toLowerCase();
+    if (!q) return books;
+    var lq = q.toLowerCase();
     return books.filter(function (b) {
-      return (b.title || '').toLowerCase().indexOf(q) >= 0 || (b.author || '').toLowerCase().indexOf(q) >= 0;
+      return (b.title || '').toLowerCase().indexOf(lq) >= 0 || (b.author || '').toLowerCase().indexOf(lq) >= 0;
     });
   }
+  function filteredBooks() { return filterBy(coverQ); }
   function renderCovers() {
     var books = filteredBooks();
     var slice = books.slice(0, coverShown);
@@ -203,6 +213,83 @@
       if (rb) rb.addEventListener('click', function () {
         delete state.covers[id];
         renderCovers();
+      });
+    });
+  }
+
+  /* ============================================================
+     책별 서점 탭 — 서점 유무 체크 + 서점별 직접 구매 링크 (검색 지원)
+     ============================================================ */
+  var bookQ = '';
+  var bookShown = 30;
+  function bookEntry(id) {
+    if (!state.bookStores[id]) state.bookStores[id] = { off: [], urls: {} };
+    return state.bookStores[id];
+  }
+  function renderBooks() {
+    var host = $('#bookRows');
+    /* 다시 그리기 전에 열려 있던 "직접 링크" 패널 기억 */
+    var openIds = $$('.burls[open]', host).map(function (d) { return d.getAttribute('data-d'); });
+
+    var books = filterBy(bookQ);
+    var slice = books.slice(0, bookShown);
+    $('#bookCount').textContent = '총 ' + books.length + '권' + (books.length > slice.length ? ' — ' + slice.length + '권 표시' : '');
+    $('#btnMoreBooks').style.display = books.length > bookShown ? '' : 'none';
+
+    host.innerHTML = slice.map(function (b) {
+      var e = state.bookStores[b.id] || {};
+      var off = e.off || [];
+      var urls = e.urls || {};
+      var custom = off.length || Object.keys(urls).length;
+      var img = state.covers[b.id] || b.thumb || '';
+      var chips = state.stores.map(function (s) {
+        var on = off.indexOf(s.name) < 0;
+        return '<label class="chk' + (on ? ' on' : '') + '"><input type="checkbox" data-st="' + esc(s.name) + '"' + (on ? ' checked' : '') + '><span>' + esc(s.name) + '</span></label>';
+      }).join('');
+      var uls = state.stores.map(function (s) {
+        return '<div class="ulrow"><span class="ulname">' + esc(s.name) + '</span>' +
+          '<input class="ainp" type="text" data-ul="' + esc(s.name) + '" value="' + esc(urls[s.name] || '') + '" placeholder="직접 구매 링크 (비우면 서점 검색 링크)"> </div>';
+      }).join('');
+      return '<div class="brow" data-id="' + esc(b.id) + '">' +
+        '<div class="brow-head">' +
+          '<span class="bprev">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : '') + '</span>' +
+          '<span class="btitle">' + esc(b.title) + '</span>' +
+          (custom ? '<span class="reset-mark">사용자 설정됨</span><button class="abtn ghost mini" data-act="breset" type="button">초기화</button>' : '') +
+        '</div>' +
+        '<div class="bchips">' + chips + '</div>' +
+        '<details class="burls" data-d="' + esc(b.id) + '"><summary>서점별 직접 링크 입력</summary>' + uls + '</details>' +
+      '</div>';
+    }).join('') || '<p class="apsec-desc">검색 결과가 없습니다.</p>';
+
+    openIds.forEach(function (id) {
+      var d = host.querySelector('.burls[data-d="' + id + '"]');
+      if (d) d.open = true;
+    });
+
+    $$('.brow', host).forEach(function (row) {
+      var id = row.getAttribute('data-id');
+      $$('input[type=checkbox]', row).forEach(function (cb) {
+        cb.addEventListener('change', function () {
+          var e = bookEntry(id);
+          var name = cb.getAttribute('data-st');
+          var i = e.off.indexOf(name);
+          if (cb.checked) { if (i >= 0) e.off.splice(i, 1); }
+          else if (i < 0) e.off.push(name);
+          renderBooks();
+        });
+      });
+      $$('input[data-ul]', row).forEach(function (inp) {
+        inp.addEventListener('change', function () {
+          var e = bookEntry(id);
+          var name = inp.getAttribute('data-ul');
+          if (inp.value.trim()) e.urls[name] = inp.value.trim(); else delete e.urls[name];
+          renderBooks();
+        });
+      });
+      var rb = row.querySelector('[data-act=breset]');
+      if (rb) rb.addEventListener('click', function () {
+        delete state.bookStores[id];
+        renderBooks();
       });
     });
   }
@@ -286,7 +373,7 @@
     if (!confirm('미리보기 저장본을 지우고 파일(site-config.js) 기준으로 되돌립니다. 계속할까요?')) return;
     try { localStorage.removeItem(LS_KEY); } catch (e) {}
     state = loadState();
-    renderStores(); renderCovers(); renderSlots(); renderNote();
+    renderStores(); renderCovers(); renderBooks(); renderSlots(); renderNote();
     toast('되돌렸습니다.');
   });
 
@@ -313,9 +400,19 @@
   });
   $('#btnMoreCovers').addEventListener('click', function () { coverShown += 30; renderCovers(); });
 
+  /* 책별 서점 검색 */
+  var bookSearchTimer = null;
+  $('#bookSearch').addEventListener('input', function () {
+    clearTimeout(bookSearchTimer);
+    var v = this.value;
+    bookSearchTimer = setTimeout(function () { bookQ = v.trim(); bookShown = 30; renderBooks(); }, 200);
+  });
+  $('#btnMoreBooks').addEventListener('click', function () { bookShown += 30; renderBooks(); });
+
   /* ---------- 부팅 ---------- */
   renderStores();
   renderCovers();
+  renderBooks();
   renderSlots();
   renderNote();
 })();

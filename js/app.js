@@ -34,10 +34,16 @@
   ];
   function storeLinks(b) {
     var q = encodeURIComponent(b.title || '');
+    var bs = ((CFG.bookStores || {})[b.id]) || {};
+    var off = bs.off || [];               /* 이 책에서 숨길 서점 이름 */
+    var urls = bs.urls || {};             /* 서점 이름별 직접 구매 링크 */
     var stores = (CFG.stores && CFG.stores.length ? CFG.stores : DEFAULT_STORES);
-    return stores.map(function (s) {
-      return { name: s.name || '서점', icon: s.icon || '', url: String(s.pattern || '').replace('{q}', q) };
-    }).filter(function (s) { return s.url; });
+    return stores
+      .filter(function (s) { return off.indexOf(s.name) < 0; })
+      .map(function (s) {
+        return { name: s.name || '서점', icon: s.icon || '', url: urls[s.name] || String(s.pattern || '').replace('{q}', q) };
+      })
+      .filter(function (s) { return s.url; });
   }
   /* 표지: 관리자 교체본 → 원본 썸네일 */
   function cover(b) { return (CFG.covers && CFG.covers[b.id]) || b.thumb || ''; }

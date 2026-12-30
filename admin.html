@@ -29,6 +29,7 @@
 <nav class="adm-tabs container">
   <button class="atab on" data-tab="stores" type="button">서점 링크</button>
   <button class="atab" data-tab="covers" type="button">표지 갤러리</button>
+  <button class="atab" data-tab="books" type="button">책별 서점</button>
   <button class="atab" data-tab="slots" type="button">슬롯 이미지</button>
 </nav>
 
@@ -48,6 +49,17 @@
     <div class="acount" id="coverCount"></div>
     <div id="coverRows" class="cover-grid"></div>
     <div class="more-wrap"><button class="abtn ghost" id="btnMoreCovers" type="button">더 보기</button></div>
+  </section>
+
+  <!-- 책별 서점 -->
+  <section class="apsec" id="tab-books">
+    <p class="apsec-desc">책별로 서점 표시 유무를 체크하고, 서점별 <b>직접 구매 링크</b>를 입력합니다.
+      체크를 해제하면 해당 책의 상품 페이지에서 그 서점 아이콘이 사라지고, 직접 링크를 입력하면 서점 검색 대신 그 주소로 이동합니다.
+      비워 두면 기본값(모든 서점 표시 + 서점 검색 링크)이 적용됩니다.</p>
+    <input class="ainp big" id="bookSearch" type="text" placeholder="도서명/저자 검색…">
+    <div class="acount" id="bookCount"></div>
+    <div id="bookRows"></div>
+    <div class="more-wrap"><button class="abtn ghost" id="btnMoreBooks" type="button">더 보기</button></div>
   </section>
 
   <!-- 슬롯 이미지 -->
