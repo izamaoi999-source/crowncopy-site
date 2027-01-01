@@ -435,6 +435,7 @@ body.drawer-open .drawer-backdrop { opacity: 1; visibility: visible; }
    ============================================================ */
 .board-toolbar { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 18px; }
 .board-search { display: flex; gap: 8px; min-width: 0; flex: 1; }
+.board-search .inp { flex: 1; min-width: 0; }
 .board-search .inp { flex: 1; min-width: 0; width: auto; }
 .btable { width: 100%; border-collapse: collapse; font-size: 14px; }
 .btable thead th {
@@ -546,6 +547,7 @@ body.drawer-open .drawer-backdrop { opacity: 1; visibility: visible; }
   .sec-head-un h2 { font-size: 19px; }
   .page-title { font-size: 22px; }
   .btable thead { display: none; }
+  .btable, .btable tbody { display: block; } /* 카드 모드: table 레이아웃의 min-content 폭주 차단 */
   .btable tbody tr { display: block; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 10px; padding: 12px 14px; background: #fff; }
   .btable tbody td { display: block; border: 0; padding: 2px 0; text-align: left; }
   .btable .t-num { display: none; }
