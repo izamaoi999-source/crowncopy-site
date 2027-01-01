@@ -554,6 +554,7 @@ body.drawer-open .drawer-backdrop { opacity: 1; visibility: visible; }
   .btable tbody td { display: block; border: 0; padding: 2px 0; text-align: left; }
   .btable .t-num { display: none; }
   .btable .t-subject { font-size: 15px; font-weight: 600; }
+  .btable .t-author, .btable .t-date, .btable .t-views { white-space: normal; } /* 카드 모드: nowrap 폭주 방지 */
   .ft-info { flex-direction: column; gap: 12px; }
   .toolbar-right, .board-search { width: 100%; }
 }
