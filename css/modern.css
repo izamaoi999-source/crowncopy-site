@@ -271,6 +271,7 @@ body.drawer-open .drawer-backdrop { opacity: 1; visibility: visible; }
 .cust-row img { width: 100%; display: block; }
 
 /* 추천도서 행 */
+.carousel { position: relative; } /* 화살표(.car-btn)의 기준 블록 — 없으면 뷰포트 기준이라 화면 밖으로 밀림 */
 .car-row { position: relative; }
 .car-track {
   display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity;
