@@ -246,8 +246,10 @@ body.drawer-open .drawer-backdrop { opacity: 1; visibility: visible; }
 .panel-un h3 a { font-size: 12.5px; font-weight: 400; color: var(--mute); }
 .panel-un h3 a:hover { color: var(--ink); }
 .notice-list li + li { border-top: 1px solid var(--line); }
+/* grid + minmax(0,1fr): nowrap 제목이 min-content를 불려 그리드 트랙을 밀어내는 것 방지 */
 .notice-list a {
-  display: flex; gap: 16px; align-items: baseline; padding: 13px 2px; font-size: 14px; color: var(--sub);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: baseline;
+  padding: 13px 2px; font-size: 14px; color: var(--sub);
 }
 .notice-list a:hover { color: var(--ink); }
 .notice-list .n-title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
