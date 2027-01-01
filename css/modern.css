@@ -519,6 +519,8 @@ body.drawer-open .drawer-backdrop { opacity: 1; visibility: visible; }
 }
 
 @media (max-width: 900px) {
+  /* keep-all은 한글을 원자 토큰화 → min-content가 제목 전체 폭으로 불어 모바일 가로 밀림의 근원 */
+  body { word-break: normal; overflow-wrap: break-word; }
   .un-nav { display: none; }
   .un-login { display: none; }
   .hamburger { display: block; }
